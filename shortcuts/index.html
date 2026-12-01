@@ -1,0 +1,108 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сполучення клавіш</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#20263b;background:#f0f1fa;--card:white;--muted:#737b90;--line:#e0e3ef}body.dark{background:#141626;color:#eef0ff;--card:#24283b;--muted:#aab2ce;--line:#393e55}aside{position:fixed;width:230px;height:100vh;background:var(--card);padding:22px 14px;overflow:auto;border-right:1px solid var(--line)}h2,h3,p{margin:0 0 10px}small{color:var(--muted)}nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:5px 0;background:transparent;color:inherit}button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;background:#e9e8fa;color:#5144a2}button:hover{filter:brightness(.95)}nav button.active{background:#7770e322;color:#7565e8;font-weight:bold}nav span{margin-left:auto}main{margin-left:230px;padding:25px 30px}header{display:flex;gap:15px;margin-bottom:28px}input{background:var(--card);color:inherit;border:1px solid var(--line);border-radius:10px;padding:13px;flex:1;min-width:0;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}.tile{position:relative;background:var(--card);border-radius:12px;padding:19px;min-height:155px;border-top:3px solid var(--accent);box-shadow:0 4px 16px #242b5510;cursor:pointer}.tile:hover{transform:translateY(-3px);transition:.2s}.star{position:absolute;right:8px;top:7px;background:transparent;color:#d6a62d;padding:4px}.keys{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:15px}kbd{display:inline-flex;align-items:center;justify-content:center;min-width:32px;padding:8px;border-radius:7px;background:var(--card);color:inherit;box-shadow:0 3px 0 var(--line),0 4px 8px #0002;border:1px solid var(--line);font:600 13px system-ui}dialog{border:0;border-radius:20px;background:var(--card);color:inherit;width:min(1100px,95vw);padding:25px;box-shadow:0 20px 80px #0005}dialog::backdrop{background:#242a4b66;backdrop-filter:blur(5px)}.split{display:grid;grid-template-columns:1.5fr 1fr;gap:25px}.screen{background:#e6eaf5;border-radius:12px;padding:12px;color:#26334b;min-height:260px}.bar{background:var(--accent,#6557d9);color:white;padding:8px;border-radius:6px 6px 0 0}.paper{background:white;padding:25px;min-height:210px;transition:all .5s;overflow:hidden}.paper.changed{animation:pop .45s}@keyframes pop{50%{transform:scale(.97);opacity:.65}}.keyboard{margin:18px 0;background:var(--line);padding:10px;border-radius:12px}.kr{display:flex;gap:4px;margin:5px 0}.kr kbd{flex:1;min-width:0;padding:6px 2px;flex-direction:column;cursor:pointer;font-size:11px}.kr kbd.on{background:#7763ef;color:white;box-shadow:0 0 12px #7763ef}.kr small{font-size:9px;color:inherit}.panel{background:var(--card);padding:24px;border-radius:15px;margin-bottom:20px}.close{float:right}.opts{display:grid;gap:12px;max-width:500px}.opts button{text-align:left}.hero{background:linear-gradient(120deg,#6755d9,#26b9dc);color:white;padding:30px;border-radius:18px;margin-bottom:22px}@media(max-width:700px){aside{position:static;width:auto;height:auto}nav{display:flex;overflow:auto}nav button{white-space:nowrap}main{margin:0;padding:15px}.split{grid-template-columns:1fr}.kr kbd{font-size:9px}aside h3,aside small{display:none}}
+.liveboard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:1200px;margin:auto}.dark .liveboard{background:linear-gradient(145deg,#202337,#171a2a)}.chosen{display:flex;justify-content:center;min-height:65px;align-items:center}.chosen kbd{font-size:19px;padding:13px}.matches{background:#8882;border-radius:14px;padding:18px;text-align:center;min-height:150px}.matchgrid{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.matchgrid .tile{width:280px;text-align:left;min-height:110px;padding:13px}.liveboard .keyboard{padding:15px;background:#8585a51c;overflow:auto}.liveboard .kr{gap:6px;min-width:570px}.liveboard .kr kbd{height:48px;font-size:13px;border-radius:7px;transition:.15s}.dark .liveboard .kr kbd{background:linear-gradient(#383e59,#292e46);box-shadow:0 4px 0 #101321}.dark .liveboard .kr kbd.on{background:#6655df;box-shadow:0 0 16px #9d8aff;border-color:#c4b5fd}.legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;font-size:11px;margin:16px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.dark aside{background:#101321}.dark nav button.active{background:#0ea5e922;color:#7dd3fc}</style><aside><h3>⌨️ Сполучення клавіш</h3><small>Навчайся працювати швидше</small><nav id="nav"></nav></aside><main><header><input id="search" placeholder="Пошук: копіювати, Excel, Ctrl+Z…"><button id="theme">☀️ Тема</button></header><section id="content"></section></main><dialog id="modal"><button class="close" onclick="modal.close()">✕</button><div id="detail"></div></dialog><script>
+const raw={
+'Загальні':`Ctrl+C|Копіювати|Копіює виділений об’єкт у буфер обміну
+Ctrl+V|Вставити|Вставляє вміст буфера обміну
+Ctrl+X|Вирізати|Переміщує виділене до буфера обміну
+Ctrl+Z|Скасувати|Скасовує останню дію
+Ctrl+Y|Повторити|Повторює або повертає дію
+Ctrl+A|Виділити все|Виділяє весь вміст
+Ctrl+S|Зберегти|Зберігає поточний документ
+Ctrl+P|Друк|Відкриває параметри друку
+Ctrl+F|Пошук|Знаходить текст
+Ctrl+N|Новий документ|Створює новий документ або вікно
+Ctrl+O|Відкрити|Відкриває файл
+Ctrl+W|Закрити|Закриває документ або вкладку
+Ctrl+Home|На початок|Переходить на початок документа
+Ctrl+End|У кінець|Переходить у кінець документа
+Shift+→|Виділити символ|Розширює виділення праворуч
+Ctrl+Backspace|Видалити слово|Видаляє слово ліворуч`,
+Windows:`Win|Меню «Пуск»|Відкриває меню Пуск
+Win+D|Показати робочий стіл|Згортає або відновлює вікна
+Win+E|Відкрити Провідник|Відкриває файловий менеджер
+Win+L|Заблокувати комп’ютер|Блокує сеанс
+Win+Shift+S|Знімок фрагмента екрана|Відкриває інструмент захоплення
+PrtSc|Знімок екрана|Захоплює екран або відкриває Ножиці залежно від налаштувань
+Alt+Tab|Перемикання між вікнами|Перемикає активне вікно
+Win+Tab|Подання завдань|Показує відкриті вікна
+Alt+F4|Закрити вікно|Закриває активне вікно
+Win+←|Прикріпити вікно ліворуч|Розміщує вікно ліворуч
+Win+→|Прикріпити вікно праворуч|Розміщує вікно праворуч
+Win+↑|Розгорнути вікно|Максимізує вікно
+Win+↓|Відновити або згорнути|Зменшує активне вікно
+Win+V|Журнал буфера обміну|Показує історію буфера якщо увімкнено
+Win+.|Емодзі|Відкриває панель емодзі
+Win+I|Параметри Windows|Відкриває налаштування
+Win+R|Виконати|Відкриває діалог Виконати
+Win+S|Пошук Windows|Відкриває пошук
+Ctrl+Shift+Esc|Диспетчер завдань|Відкриває диспетчер завдань
+Win+M|Згорнути всі вікна|Згортає відкриті вікна
+Win+P|Проєктування|Вибір режиму дисплеїв
+Win+A|Швидкі налаштування|Відкриває панель швидких налаштувань`,
+'Провідник':`F2|Перейменувати|Змінює назву вибраного файла
+Ctrl+Shift+N|Нова папка|Створює папку
+Delete|Видалити|Переміщує об’єкт до кошика якщо підтримується
+Alt+Enter|Властивості|Показує властивості файла
+Alt+↑|На рівень вище|Відкриває батьківську папку
+Alt+←|Назад|Повертає до попередньої папки
+Ctrl+L|Адресний рядок|Виділяє шлях до папки`,
+Word:`Ctrl+B|Напівжирний|Змінює накреслення тексту
+Ctrl+I|Курсив|Нахиляє текст
+Ctrl+U|Підкреслення|Підкреслює текст
+Ctrl+L|Вирівняти ліворуч|Вирівнює абзац за лівим краєм
+Ctrl+E|По центру|Центрує абзац
+Ctrl+R|Вирівняти праворуч|Вирівнює за правим краєм
+Ctrl+J|За шириною|Вирівнює за обома краями
+Ctrl+H|Замінити|Відкриває пошук і заміну
+Ctrl+Enter|Розрив сторінки|Починає нову сторінку
+Ctrl+1|Одинарний інтервал|Задає одинарний міжрядковий інтервал
+Ctrl+2|Подвійний інтервал|Задає подвійний інтервал
+Ctrl+5|Півтора інтервали|Задає інтервал 1,5
+Ctrl+K|Гіперпосилання|Вставляє посилання
+Ctrl+Shift+>|Збільшити шрифт|Збільшує розмір шрифту
+Ctrl+Shift+<|Зменшити шрифт|Зменшує розмір шрифту
+Shift+F3|Регістр|Змінює регістр літер`,
+Excel:`Alt+=|Автосума|Вставляє формулу SUM
+F2|Редагувати клітинку|Вмикає редагування
+Ctrl+1|Формат клітинок|Відкриває форматування
+Ctrl+;|Поточна дата|Вставляє дату
+Ctrl+Shift+;|Поточний час|Вставляє час
+Ctrl+D|Заповнити вниз|Копіює верхню клітинку вниз
+Ctrl+R|Заповнити праворуч|Копіює ліву клітинку праворуч
+Ctrl+↓|До межі даних|Переходить до межі діапазону вниз
+Ctrl+↑|До межі вгору|Переходить до межі діапазону вгору
+Ctrl+Space|Виділити стовпець|Виділяє стовпець
+Shift+Space|Виділити рядок|Виділяє рядок
+Ctrl+PageDown|Наступний аркуш|Перемикає аркуш
+Ctrl+PageUp|Попередній аркуш|Перемикає аркуш назад
+Ctrl+Shift+L|Фільтр|Вмикає або вимикає фільтр
+F4|Абсолютне посилання|Змінює тип посилання під час редагування формули`,
+PowerPoint:`F5|Показ з початку|Запускає показ із першого слайда
+Shift+F5|Показ з поточного слайда|Запускає показ з вибраного слайда
+Ctrl+M|Новий слайд|Додає слайд
+Ctrl+D|Дублювати|Дублює вибраний об’єкт або слайд
+B|Чорний екран|Під час показу перемикає чорний екран
+Esc|Завершити показ|Виходить із режиму показу
+Ctrl+G|Групувати об’єкти|Об’єднує вибрані об’єкти`,
+'Браузер':`Ctrl+T|Нова вкладка|Відкриває вкладку
+Ctrl+Shift+T|Відновити вкладку|Відкриває останню закриту вкладку
+Ctrl+Tab|Наступна вкладка|Перемикає вкладки
+Ctrl+Shift+Tab|Попередня вкладка|Перемикає вкладки назад
+Ctrl+L|Адресний рядок|Виділяє адресу
+Ctrl+D|Закладка|Зберігає сторінку в закладки
+Ctrl+H|Історія|Відкриває історію
+Ctrl+J|Завантаження|Відкриває список завантажень
+Ctrl+Shift+N|Приватне вікно|Відкриває інкогніто у Chrome або Edge
+F5|Оновити|Перезавантажує сторінку
+F11|Повноекранний режим|Перемикає повноекранний режим
+Ctrl++|Збільшити масштаб|Збільшує сторінку
+Ctrl+-|Зменшити масштаб|Зменшує сторінку
+Ctrl+0|Звичайний масштаб|Відновлює масштаб 100%
+Alt+←|Назад|Повертає попередню сторінку`};
+const colors=['#8b5cf6','#0ea5e9','#eab308','#2563eb','#16a34a','#f97316','#a855f7'];const all=Object.entries(raw).flatMap(([cat,s],i)=>s.split('\n').map((l,j)=>{let [k,n,d]=l.split('|');return {id:i+'-'+j,cat,k,n,d,c:colors[i]}}));const parts=k=>k.endsWith('++')?['Ctrl','+']:k.split('+');const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');const keys=k=>'<div class="keys">'+parts(k).map(x=>'<kbd>'+esc(x)+'</kbd>').join(' + ')+'</div>';let page='Жива клавіатура',fav=JSON.parse(localStorage.fav||'[]'),selected=[],current=null,quiz=[],qi=0,score=0,streak=0;const cats=['Головна','Найважливіші',...Object.keys(raw),'Обране','Жива клавіатура','Тренажер'];const icons=['🏠','⭐','⌘','▦','📁','W','X','P','🌐','♥','⌨','🎮'];const important=all.slice(0,10).concat(all.slice(16,22));function navigate(p){page=p;search.value='';render()}function toggle(id){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];localStorage.fav=JSON.stringify(fav);render()}function render(){nav.innerHTML=cats.map((p,i)=>`<button class="${page===p?'active':''}" onclick="navigate('${p}')">${icons[i]} ${p}<span>${raw[p]?raw[p].split('\n').length:p==='Обране'?fav.length:''}</span></button>`).join('');if(page==='Жива клавіатура'){live();return}if(page==='Тренажер'){start();return}let q=search.value.toLowerCase(),a=q?all.filter(x=>(x.k+x.n+x.d+x.cat).toLowerCase().includes(q)):page==='Обране'?all.filter(x=>fav.includes(x.id)):page==='Найважливіші'?important:page==='Головна'?important:all.filter(x=>x.cat===page);content.innerHTML=(page==='Головна'&&!q?`<div class="hero"><h2>Магія гарячих клавіш</h2><p>${all.length} сполучень • інтерактивні демонстрації • тренажер</p><button onclick="navigate('Тренажер')">Почати тренування →</button></div>`:'')+`<h2>${q?'Результати пошуку':page}</h2><p><small>${a.length} сполучень · Натисніть картку, щоб побачити демонстрацію</small></p><div class="grid">${a.map(x=>`<article class="tile" style="--accent:${x.c}" onclick="openCard('${x.id}')"><button class="star" onclick="event.stopPropagation();toggle('${x.id}')">${fav.includes(x.id)?'★':'☆'}</button>${keys(x.k)}<h3>${x.n}</h3><small>${x.d}</small></article>`).join('')}</div>`}
+const rows=['Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrtSc','1 2 3 4 5 6 7 8 9 0 - = Backspace','Tab Q W E R T Y U I O P [ ]','Caps A S D F G H J K L ; \' Enter','Shift Z X C V B N M , . / ↑','Ctrl Win Alt Space Alt Ctrl ← ↓ → Delete Home End PageUp PageDown'];const en='QWERTYUIOPASDFGHJKLZXCVBNM',ua='ЙЦУКЕНГШЩЗФІВАПРОЛДЯЧСМИТЬ';let layout=localStorage.keyboardLayout||'uk';const ukMap=Object.fromEntries([...en].map((k,i)=>[k,ua[i]]));Object.assign(ukMap,{'[':'Х',']':'Ї',';':'Ж',',':'Б','.':'Ю','/':'.',"'":'Є','`':'ʼ'});function keyLabel(k){return layout==='uk'?(ukMap[k]||k):k}function changeLayout(v){layout=v;localStorage.keyboardLayout=v;live()}function keyboard(active=[],click=false){return '<div class="keyboard">'+rows.map(r=>'<div class="kr">'+r.split(' ').map(k=>`<kbd style="${k==='Space'?'flex:5': ['Backspace','Enter','Shift','Caps','Tab'].includes(k)?'flex:1.65':''};${click&&!active.includes(k)&&all.some(x=>x.k===k)?'border-color:'+all.find(x=>x.k===k).c+';box-shadow:0 0 9px '+all.find(x=>x.k===k).c+'66':''}" class="${active.includes(k)?'on':''}" ${click?'onclick="pick(this.dataset.k)"':''} data-k="${k}">${keyLabel(k)}${ukMap[k]&&ukMap[k]!==k?'<small>'+(layout==='uk'?k:ukMap[k])+'</small>':''}</kbd>`).join('')+'</div>').join('')+'</div>'}function openCard(id){current=all.find(x=>x.id===id);let x=current;detail.innerHTML=`<div class="split" style="--accent:${x.c}"><div><div class="screen"><div class="bar">${x.cat} — навчальна демонстрація</div><div class="paper" id="paper"></div></div>${keyboard(parts(x.k))}<button onclick="demo(true)">▶ Відтворити дію</button> <button onclick="demo(false)">↻ Спочатку</button></div><div><small>${x.cat}</small>${keys(x.k)}<h2>${x.n}</h2><p>${x.d}</p><h3>Як натиснути</h3>${parts(x.k).map((k,i)=>`<p>${i+1}. ${i<parts(x.k).length-1?'Натисніть і утримуйте':'Натисніть'} <b>${esc(k)}</b></p>`).join('')}<p>Відпустіть клавіші.</p><small>Це безпечна імітація, а не керування реальною програмою.</small><p><button onclick="openCard(all[(all.indexOf(current)+1)%all.length].id)">Наступне →</button></p></div></div>`;if(!modal.open)modal.showModal();demo(false)}
+function demo(on){let x=current,k=x.k,p=document.getElementById('paper');p.style.cssText='';p.classList.remove('changed');let t='Сполучення клавіш економлять час.<br>Вивчайте нові клавіші щодня.<br>Працюйте швидше та впевненіше!';if(x.cat==='Word'||x.cat==='Загальні'){p.innerHTML=t;if(on){if(k==='Ctrl+B')p.style.fontWeight='bold';else if(k==='Ctrl+I')p.style.fontStyle='italic';else if(k==='Ctrl+U')p.style.textDecoration='underline';else if(['Ctrl+L','Ctrl+E','Ctrl+R','Ctrl+J'].includes(k))p.style.textAlign=({'Ctrl+L':'left','Ctrl+E':'center','Ctrl+R':'right','Ctrl+J':'justify'})[k];else if(k==='Ctrl+A')p.innerHTML='<span style="background:#b8d5ff">'+t+'</span>';else if(k==='Ctrl+C')p.innerHTML=t+'<hr>📋 Текст скопійовано';else if(k==='Ctrl+X')p.innerHTML='📋 Текст вирізано';else if(k==='Ctrl+V')p.innerHTML=t+'<hr>Вставлений текст';else if(k==='Ctrl+1'||k==='Ctrl+2'||k==='Ctrl+5')p.style.lineHeight=k==='Ctrl+1'?1:k==='Ctrl+2'?2:1.5;else p.innerHTML=t+'<hr>✓ '+x.d}}else if(x.cat==='Excel'){p.innerHTML='<table border="1" cellspacing="0" cellpadding="10" style="border-color:#cbd5e1;width:100%"><tr><th>A</th><th>B</th></tr><tr><td>10</td><td>20</td></tr><tr><td>15</td><td>30</td></tr><tr><td style="background:#d9f5df">'+(on&&k==='Alt+='?'25':'')+'</td><td></td></tr></table>'+(on?'<p>✓ '+x.d+'</p>':'')}else if(x.cat==='PowerPoint'){p.innerHTML='<div style="background:linear-gradient(120deg,#ffb87c,#ff7e9c);padding:35px;border-radius:8px;text-align:center"><h2>Моя презентація</h2>Слайд 1</div>';if(on&&k==='B'){p.style.background='black';p.innerHTML=''}else if(on)p.innerHTML+='<p>✓ '+x.d+'</p>'}else if(x.cat==='Провідник'){p.innerHTML='📁 Документи　 📁 Фото　 📄 Завдання.docx'+(on?'<hr>✓ '+x.d:'')}else{p.innerHTML='<div style="background:#dce6ff;padding:10px">'+(x.cat==='Браузер'?'🌐 Вкладка 1　＋':'▦ Робочий стіл')+'</div><div style="margin:15px;background:#eef2fa;padding:25px">'+(on?'✓ '+x.d:'Вікно програми')+'</div>';if(on&&k==='Win+D')p.innerHTML='▦ Робочий стіл';if(on&&k==='F11')p.innerHTML='<h2>Новини дня</h2><p>Сторінка без панелей браузера</p>';if(on&&k==='Win+L')p.innerHTML='🔒 Екран заблоковано (імітація)'}if(on){void p.offsetWidth;p.classList.add('changed')}}
+function pick(k){if(selected.includes(k))selected=selected.filter(a=>a!==k);else {if(selected.some(a=>!['Ctrl','Alt','Shift','Win'].includes(a)))selected=[];selected.push(k)}live()}
+function live(){let m=all.filter(x=>parts(x.k).length===selected.length&&parts(x.k).every(k=>selected.includes(k)));content.innerHTML=`<h2>Жива клавіатура</h2><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0"><strong>Розкладка клавіатури:</strong><button onclick="changeLayout('uk')" aria-pressed="${layout==='uk'}" style="${layout==='uk'?'background:#6554d9;color:white':''}">🇺🇦 УКР</button><button onclick="changeLayout('en')" aria-pressed="${layout==='en'}" style="${layout==='en'?'background:#6554d9;color:white':''}">🇬🇧 ENG</button><small>Перемикає екранну клавіатуру, не мову Windows.</small></div><p><small>Натисніть сполучення на своїй клавіатурі або клацніть клавіші на екрані.</small></p><div class="liveboard"><div class="chosen">${selected.length?keys(selected.join('+')):'<small>Спробуйте Ctrl + C або B</small>'}</div><div class="matches"><h3>✨ Це сполучення:</h3><div class="matchgrid">${m.length?m.map(x=>`<article class="tile" style="--accent:${x.c}" onclick="openCard('${x.id}')"><button class="star" onclick="event.stopPropagation();toggle('${x.id}')">${fav.includes(x.id)?'★':'☆'}</button>${keys(x.k)}<h3>${x.n}</h3><small>${x.cat} · ${x.d}</small></article>`).join(''):'<small>Оберіть клавіші, щоб побачити їх призначення.</small>'}</div></div>${keyboard(selected,true)}<div class="legend">${Object.keys(raw).map((c,i)=>`<span><i style="background:${colors[i]}"></i>${c}</span>`).join('')}</div><button onclick="selected=[];live()">↻ Скинути вибір</button></div>`}
+document.addEventListener('keydown',e=>{if(page!=='Жива клавіатура'||modal.open||['INPUT','BUTTON'].includes(e.target.tagName))return;let k=({Control:'Ctrl',Meta:'Win',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',' ':'Space',PrintScreen:'PrtSc'})[e.key]||(e.code.startsWith('Key')?e.code.slice(3):({BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backquote:'`',Equal:'=',Minus:'-'})[e.code]|| (e.key.length===1?e.key.toUpperCase():e.key));if(e.cancelable)e.preventDefault();selected=[...(e.ctrlKey?['Ctrl']:[]),...(e.shiftKey?['Shift']:[]),...(e.altKey?['Alt']:[]),...(e.metaKey?['Win']:[])];if(!selected.includes(k))selected.push(k);live()});function start(){content.innerHTML='<div class="panel"><h2>Тренажер</h2><p>12 запитань • миттєва перевірка • оцінка</p><select id="level"><option>Усі розділи</option>'+Object.keys(raw).map(c=>`<option>${c}</option>`).join('')+'</select> <button onclick="begin()">Почати</button></div>'}function begin(){let a=all.filter(x=>level.value==='Усі розділи'||x.cat===level.value);quiz=Array.from({length:12},(_,i)=>a[i%a.length]).sort(()=>Math.random()-.5);qi=score=streak=0;question()}function question(){if(qi===12){localStorage.best=Math.max(score,+localStorage.best||0);content.innerHTML=`<div class="panel"><h2>🏆 Результат: ${score}/12</h2><p>Найкращий результат: ${localStorage.best}/12</p><button onclick="start()">Ще раз</button></div>`;return}let x=quiz[qi],opts=[x.k,...[...new Set(all.filter(a=>a.k!==x.k).map(a=>a.k))].sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);content.innerHTML=`<div class="panel"><small>Завдання ${qi+1}/12 · Бали ${score} · Серія ${streak}</small><h2>${x.cat}: ${x.n}</h2><p>Яке сполучення виконує цю дію?</p><div class="opts">${opts.map(k=>`<button data-k="${esc(k)}" onclick="answer(this)">${esc(k)}</button>`).join('')}</div><p id="feedback"></p></div>`}function answer(b){let x=quiz[qi],ok=b.dataset.k===x.k;score+=+ok;streak=ok?streak+1:0;document.querySelectorAll('.opts button').forEach(a=>{a.disabled=true;if(a.dataset.k===x.k)a.style.background='#b7edc7'});feedback.innerHTML=(ok?'✓ Правильно!':'Правильна відповідь: '+esc(x.k))+' <button onclick="qi++;question()">Далі →</button>'}search.oninput=()=>{if(['Жива клавіатура','Тренажер'].includes(page))page='Головна';render()};theme.onclick=()=>{document.body.classList.toggle('dark');localStorage.dark=document.body.classList.contains('dark')?'1':'0'};if(localStorage.dark!=='0')document.body.classList.add('dark');render();</script></html>
