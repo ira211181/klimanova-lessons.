@@ -1,0 +1,145 @@
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Сузір’я • 3D-майстерня</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;--bg:#eef2fb;--p:white;--ink:#19294c;--m:#596986;--b:#dee5f2;--a:#5744db;--sky:#eff4ff;--grid:#becde6;background:var(--bg);color:var(--ink)}body.dark{--bg:#101827;--p:#1e2940;--ink:#f0f4ff;--m:#becbe7;--b:#364560;--sky:#16233b;--grid:#344968;--a:#7964f8}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--b);background:var(--p);padding:9px;border-radius:11px;min-width:0}button{cursor:pointer;font-weight:620;font-size:14px;transition:.15s}button:hover{border-color:#897bf7;transform:translateY(-1px)}button:active{transform:scale(.96)}button:disabled{opacity:.45;cursor:default}.main{background:var(--a);color:white;border-color:transparent}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:var(--p);padding:13px 20px;border-bottom:1px solid var(--b)}header strong{font-size:21px;letter-spacing:-.7px}small,p{color:var(--m);line-height:1.5}small{font-size:13px}.grow{flex:1}main{display:grid;grid-template-columns:213px 1fr 254px;gap:12px;padding:12px;height:calc(100dvh - 75px);min-height:590px}aside,article,section,dialog{background:var(--p);border:1px solid var(--b);border-radius:19px;overflow:auto;padding:15px}h3,h2,p{margin:0 0 12px}h3{font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.tile{padding:6px 1px;font-size:13px;background:var(--sky)}.tile canvas{width:100%;height:56px;display:block}section{display:flex;flex-direction:column;padding:0;overflow:hidden}nav{padding:9px;gap:5px}nav button{padding:7px 9px}.stage{position:relative;flex:1;background:var(--sky);min-height:270px;overflow:hidden}#view{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}.float{position:absolute;right:10px;top:12px;display:grid;gap:5px}.float button{font-size:17px;width:39px}.label{position:absolute;left:15px;top:15px;pointer-events:none;font-weight:650;font-size:14px}.hint{position:absolute;bottom:10px;width:100%;text-align:center;pointer-events:none;font-size:12px;color:var(--m)}footer{background:#202d59;color:white;padding:13px;flex-wrap:nowrap}footer small{color:#cfdbff}footer button{background:#69e7cf;color:#102741;border:0}.bot{font-size:34px;animation:bob 3s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}hr{border:0;border-bottom:1px solid var(--b);margin:15px 0}label{display:block;font-size:13px;font-weight:600;color:var(--m);margin:10px 0 5px}input,select{width:100%;padding:7px}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nums input{padding:6px 3px}.sw{height:28px;border-radius:9px;border:2px solid transparent}.on{outline:2px solid #9386ff;outline-offset:1px}#colors{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0}dialog{color:var(--ink);width:min(880px,94vw);max-height:90dvh;padding:22px}dialog::backdrop{background:#10193799;backdrop-filter:blur(4px)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:14px}.cards button{text-align:left;padding:14px;background:var(--sky)}.cards b{display:block;font-size:27px;margin-bottom:8px}progress{width:100%;accent-color:#38bba5;height:8px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#15204a;color:white;padding:13px 22px;border-radius:14px;z-index:4;pointer-events:none}#toast:empty{display:none}a{color:inherit}button svg{vertical-align:middle}#brand{width:43px;height:43px}#props button{font-size:13px}.full{width:100%;margin-top:7px}#task{font-size:14px}#task b{color:#7cebd9}#task small{display:block;margin-top:4px}
+@media(max-width:1050px){main{grid-template-columns:170px 1fr 213px;padding:6px;gap:6px}aside,article{padding:9px}header{padding:8px}header button{font-size:12px}header small{display:none}}
+@media(max-width:800px){main{display:grid;height:auto;grid-template-columns:1fr 1.35fr}section{grid-area:1/1/2/3;min-height:540px}header{gap:5px}header strong{font-size:18px}header .grow{min-width:72%}.bot{display:none}.tile{font-size:11px}footer{flex-wrap:wrap}footer .grow{min-width:65%}.nums{gap:2px}footer button{font-size:12px}aside,article{overflow:visible}.grid{gap:4px}.hint{font-size:10px}.label{max-width:70%}}
+</style>
+<header><svg id=brand viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#6046ef"/><path fill="#a99cff" d="M7 17 23 8 39 17 23 26Z"/><path fill="#dcdbff" d="M7 17 23 26V43L7 34Z"/><path fill="#65e5d0" d="M23 26 39 17V34L23 43Z"/><path fill="white" d="m36 1 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></svg><div class=grow><strong>Сузір’я</strong><br><small>3D-майстерня</small></div>
+<button class=main onclick="lessons()">▦ Уроки</button><button onclick="shelf()">Моя полиця</button><button onclick="teacher()">Учителю</button><button onclick="help()">? Як працювати</button><button onclick="theme()" title="Змінити тему">◐</button></header>
+<main><aside><h3>Фігури</h3><p><small>Натисни, щоб додати</small></p><div class=grid id=tiles></div><hr><button class=full onclick="newWork()">＋ Нова модель</button><button class=full onclick="download()">↓ Файл моделі</button><button class=full onclick="$('file').click()">↑ Відкрити файл</button><input type=file hidden id=file accept=".json"><button class=full onclick="stl()">↓ Експорт STL</button></aside>
+<section><nav><button onclick="undo()" id=back title="Скасувати">↶</button><button onclick="redo()" id=fwd title="Повторити">↷</button><button onclick="copyObj()">Копія</button><button onclick="removeObj()">Видалити</button><span class=grow></span><button id=restart onclick="if(confirm('Почати урок спочатку?'))openState({A:[],sel:-1,L,step:0})">Заново</button><button onclick="saveAs()" class=main>Зберегти</button></nav>
+<div class=stage><canvas id=view></canvas><div class=label id=title></div><div class=float><button onclick="camera(-.56,.52,1)" title="Початковий вигляд">⌂</button><button onclick="camera(0,.001)" title="Спереду">▣</button><button onclick="camera(0,1.5707)" title="Зверху">⬒</button><button onclick="camera(yaw-.45,pitch)" title="Повернути">⟳</button><button onclick="zoomBy(1.2)">+</button><button onclick="zoomBy(.83)">−</button></div><div class=hint>Тягни деталь • Обертай сцену за сітку • Коліщатко змінює масштаб</div></div>
+<footer><span class=bot>🤖</span><div class=grow id=task></div><button id=check></button></footer></section>
+<article><h3>Властивості</h3><select id=parts onchange="sel=+this.value;refresh()"></select><div id=props><hr><label>Колір деталі</label><div id=colors></div><input type=color id=custom onchange="change('c',this.value)"><div id=inputs></div><button class=full onclick="change('y',0)">На робочу площину</button><button class=full onclick="centerObj()">У центр сітки</button><button class=full onclick="stack()">Поставити зверху</button><div id=guide></div></div><hr><small id=status></small></article></main>
+<dialog id=modal><div class=row><h2 class=grow id=heading></h2><button onclick="modal.close()">✕</button></div><div id=bodyText></div></dialog><div id=toast></div>
+<script>
+const $=id=>document.getElementById(id),V=$('view'),D=$('modal'),C=['#7456ef','#3586ef','#14baca','#2cc58a','#ffca42','#ff9138','#fb5368','#f581bf','#f9fcff','#9aaac3','#33446a','#1a2036'],names=['Куб','Куля','Циліндр','Конус','Дах','Кільце','Зірка','Серце','Піраміда','Кристал','Колесо','Напис'],PI=Math.PI,T=PI*2,rad=PI/180
+let A=[],sel=-1,yaw=-.56,pitch=.52,zoom=1,historyA=[],future=[],L=-1,step=0,timer,mem={},dirty=false
+function msg(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3400)}
+function load(k,d){try{return JSON.parse(localStorage.getItem('sz3'+k))??d}catch{return mem[k]??d}}
+function save(k,v){mem[k]=v;try{localStorage.setItem('sz3'+k,JSON.stringify(v));return true}catch{return false}}
+function obj(t,c=0,x=0,z=0,y=0,w=24,h=24,d=24,r=0){return {t,c:C[c],x,z,y,w,h,d,r,text:'МРІЯ'}}
+const cache=new Map()
+function mesh(o){
+let key=o.t+(o.t==11?o.text:''),m=cache.get(key);if(m)return m
+m=[];let tri=(a,b,c)=>m.push([a,b,c]),quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)},ring=(a,y,r)=>[Math.cos(a)*r,y,Math.sin(a)*r]
+function revolve(path,n=28){for(let i=0;i<n;i++){let a=i*T/n,b=(i+1)*T/n;for(let j=1;j<path.length;j++){let [y,r]=path[j-1],[h,s]=path[j];quad(ring(a,y,r),ring(a,h,s),ring(b,h,s),ring(b,y,r))}}}
+function prism(p,z=-.5,Z=.5,cy=.5){for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];quad([...a,z],[...b,z],[...b,Z],[...a,Z]);for(let f of [z,Z])tri([0,cy,f],[...a,f],[...b,f])}}
+let seq=(n,f)=>Array.from({length:n},(_,i)=>f(i*T/n,i))
+switch(o.t){
+case 0:prism([[-.5,0],[.5,0],[.5,1],[-.5,1]]);break
+case 1:revolve(Array.from({length:17},(_,i)=>[(1-Math.cos(i*PI/16))/2,Math.sin(i*PI/16)/2]));break
+case 2:revolve([[0,0],[0,.5],[1,.5],[1,0]]);break
+case 3:revolve([[0,0],[0,.5],[1,0]]);break
+case 4:prism([[-.5,0],[.5,0],[0,1]]);break
+case 5:revolve([[0,.29],[0,.5],[1,.5],[1,.29],[0,.29]]);break
+case 6:prism(seq(10,(a,i)=>[Math.sin(a)*(i%2?.23:.5),.46+Math.cos(a)*(i%2?.23:.54)]));break
+case 7:prism(seq(40,a=>[Math.sin(a)**3/2,(17+13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/29]));break
+case 8:case 9:revolve(o.t==8?[[0,0],[0,.5],[1,0]]:[[0,0],[.62,.5],[1,0]],o.t==8?4:6);break
+case 10:revolve([[-.5,0],[-.5,.5],[.5,.5],[.5,0]]);m=m.map(f=>f.map(([x,y,z])=>[x,z+.5,y]));break
+case 11:{let c=document.createElement('canvas'),w=c.width=Math.max(20,o.text.length*16),h=c.height=24,g=c.getContext('2d');g.font='bold 21px sans-serif';g.textAlign='center';g.fillText(o.text,w/2,20,w);let data=g.getImageData(0,0,w,h).data
+for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(data[(j*w+i)*4+3]>100){let k=i;while(i+1<w&&data[(j*w+i+1)*4+3]>100)i++;for(let f of mesh({t:0}))tri(...f.map(([x,y,z])=>[(k+(x+.5)*(i-k+1))/w-.5,1-(j+1-y)/h,z]))}break}
+}
+if(cache.size>80)cache.clear();cache.set(key,m);return m}
+function world(o){let a=o.r*rad,c=Math.cos(a),s=Math.sin(a);return mesh(o).map(f=>f.map(([x,y,z])=>[o.x+c*x*o.w+s*z*o.d,o.y+y*o.h,o.z-s*x*o.w+c*z*o.d]))}
+function normal(a,b,c){let [x,y,z]=b.map((v,i)=>v-a[i]),[u,v,w]=c.map((q,i)=>q-a[i]),n=[y*w-z*v,z*u-x*w,x*v-y*u],len=Math.hypot(...n)||1;return n.map(q=>q/len)}
+let ids,project,scale
+function render(cv,objects,icon=false){
+let g=cv.getContext('2d'),W=cv.width,H=cv.height,az=icon?-.53:yaw,el=icon?.37:pitch,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),S=icon?1.75:Math.min(W/184,H/159)*zoom
+let P=([x,y,z])=>{let q=z*ca-x*sa;return [W/2+(x*ca+z*sa)*S,H*(icon?.5:.5)+(q*se-(y-(icon?12:29))*ce)*S,q*ce+y*se]}
+g.clearRect(0,0,W,H)
+if(!icon){project=P;scale=S;g.strokeStyle=getComputedStyle(document.body).getPropertyValue('--grid');for(let i=-100;i<=100;i+=10){g.lineWidth=i==0?1.6:.65;g.beginPath();g.moveTo(...P([i,0,-100]));g.lineTo(...P([i,0,100]));g.moveTo(...P([-100,0,i]));g.lineTo(...P([100,0,i]));g.stroke()}
+for(let o of objects){g.beginPath();g.ellipse(...P([o.x,0,o.z]).slice(0,2),S*Math.max(o.w,o.d)*.6,S*o.d*.55*se,0,0,T);g.fillStyle='#18296014';g.fill()}}
+let im=g.getImageData(0,0,W,H),buf=new Uint32Array(im.data.buffer),depth=new Float32Array(W*H).fill(-1e6),id=new Uint16Array(W*H)
+objects.forEach((o,j)=>{let rgb=parseInt(o.c.slice(1),16)
+for(let f of world(o)){let [a,b,c]=f.map(P),dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;if(Math.abs(det)<.001)continue
+let n=normal(...f),k=.77+.24*(det>0?1:-1)*(.46*n[0]-.82*n[1]-.34*n[2]),ch=x=>Math.min(255,(x&255)*k+6)|0,col=0xff000000|ch(rgb)<<16|ch(rgb>>8)<<8|ch(rgb>>16)
+let x0=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.max(a[0],b[0],c[0])),y1=Math.min(H-1,Math.max(a[1],b[1],c[1]))
+for(let y=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1])));y<=y1;y++)for(let x=x0;x<=x1;x++){
+let u=((x-a[0])*ey-(y-a[1])*ex)/det,v=((y-a[1])*dx-(x-a[0])*dy)/det;if(u<-.00001||v<-.00001||u+v>1.00001)continue
+let z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]),i=y*W+x;if(z>depth[i]){depth[i]=z;buf[i]=col;id[i]=j+1}}}})
+if(!icon){ids=id;if(sel>=0)for(let i=W;i<id.length-W;i++)if(id[i]==sel+1&&[i-1,i+1,i-W,i+W].some(k=>id[k]!=sel+1))buf[i]=0xffffc339}
+g.putImageData(im,0,0)}
+function draw(){V.width=Math.max(1,V.clientWidth);V.height=Math.max(1,V.clientHeight);render(V,A)}
+function camera(a,p,z=zoom){yaw=a;pitch=Math.max(.001,Math.min(PI/2,p));zoom=z;draw()}
+function zoomBy(v){camera(yaw,pitch,Math.min(4,Math.max(.3,zoom*v)))}
+const O=obj,course=[
+['🧊','Перша фігура',O(0,1,0,0,0,32,32,32),O(1,4,0,0,32,20,20,20),O(0,6,32,0,0,16,16,16)],
+['🏡','Казковий будиночок',O(0,4,0,0,0,52,34,40),O(4,6,0,0,34,62,25,48),O(0,10,-10,21,0,12,23,2),O(0,2,10,21,14,12,12,2)],
+['🌲','Новорічна ялинка',O(2,5,0,0,0,12,16,12),O(3,3,0,0,12,56,44,56),O(3,2,0,0,34,40,36,40),O(6,4,0,0,66,16,16,5)],
+['⛄','Сніговик',O(1,8,0,0,0,42,42,42),O(1,8,0,0,37,30,30,30),O(2,10,0,0,64,26,14,26),O(1,5,0,15,49,7,7,7)],
+['🚗','Автомобіль',O(0,6,0,0,9,72,16,32),O(0,1,3,0,25,38,16,30),[-23,23].map(x=>O(10,11,x,17,0,20,20,6)),[-23,23].map(x=>O(10,11,x,-17,0,20,20,6))],
+['🤖','Робот',O(0,0,0,0,0,34,34,24),O(0,2,0,0,34,44,24,28),[-10,10].map(x=>O(10,11,x,15,44,8,8,3)),O(1,4,0,0,58,10,10,10)],
+['🚀','Космічна ракета',O(2,8,0,0,10,28,48,28),O(3,6,0,0,58,28,26,28),O(10,1,0,14,35,14,14,4),[-16,16].map(x=>O(3,6,x,0,0,18,29,18))],
+['🏰','Чарівний замок',O(0,9,0,0,0,50,30,30),[-30,30].map(x=>O(2,0,x,0,0,22,45,22)),[-30,30].map(x=>O(3,5,x,0,45,26,25,26)),O(0,10,0,16,0,16,22,3)],
+['❄️','Об’ємна сніжинка',O(0,2,0,0,0,80,5,5),O(0,2,0,0,0,80,5,5,60),O(0,2,0,0,0,80,5,5,120),O(9,1,0,0,5,18,12,18)],
+['🔤','Моє ім’я у 3D',O(0,0,0,0,0,104,6,30),O(11,4,0,0,6,74,25,8),O(7,6,-44,0,6,12,13,5),O(6,2,44,0,6,12,13,5)],
+['🎁','Подарунок',O(0,6,0,0,0,48,40,48),O(0,4,0,0,0,8,41,49),O(0,4,0,0,0,49,41,8),O(7,7,0,0,41,22,20,7)],
+['🚁','Гелікоптер',O(1,4,0,0,10,52,32,32),O(0,5,34,0,22,42,7,7),O(2,10,0,0,40,5,9,5),[45,135].map(r=>O(0,1,0,0,49,85,3,6,r))],
+['🌳','Міський парк',O(0,3,0,0,0,96,4,70),[-26,26].map(x=>O(2,5,x,0,4,8,22,8)),[-26,26].map(x=>O(1,2,x,0,22,32,32,32)),O(0,4,0,0,4,14,1,70)],
+['🛝','Ігровий майданчик',O(0,2,0,0,0,95,4,64),[-26,26].map(x=>O(2,0,x,0,4,6,40,6)),O(0,4,0,0,44,64,7,8),O(4,6,0,0,51,70,18,22)],
+['🌆','Місто майбутнього',O(0,10,0,0,0,110,5,80),O(0,1,-28,0,5,26,44,28),O(2,2,22,0,5,32,55,32),O(9,7,22,0,60,25,25,25)]
+]
+const colors=['фіолетовий','синій','бірюзовий','зелений','жовтий','помаранчевий','червоний','рожевий','білий','сірий','темно-синій','графітовий'],keys=['w','h','d','x','y','z','r'],labels=['Ширина','Висота','Глибина','X','Y ↑','Z','Поворот, °']
+function goals(l=L,s=step){return [course[l]?.[s+2]].flat().filter(Boolean)}
+function count(l=L){return course[l].length-2}
+function diff(o,t){return [o.c!=t.c?'колір':'',...keys.map((k,i)=>o[k]!=t[k]?labels[i]:''),t.t==11&&(!o.text.trim()||o.text=='МРІЯ')?'введи своє ім’я':''].filter(Boolean)}
+function validate(l,s,arr){let pool=arr.slice();for(let i=0;i<=s;i++)for(let t of goals(l,i)){let a=pool.filter(o=>o.t==t.t).sort((a,b)=>diff(a,t).length-diff(b,t).length)[0];if(!a)return 'Додай деталь «'+names[t.t]+'» (крок '+(i+1)+').';let d=diff(a,t);if(d.length)return names[t.t]+' • крок '+(i+1)+'. Перевір '+d.join(', ');pool.splice(pool.indexOf(a),1)}return ''}
+function progressA(){return load('done',Array(15).fill(0))}
+function verify(){let err=validate(L,step,A);if(err){msg(err);return}let p=progressA();step++;p[L]=Math.max(step,p[L]);save('done',p);refresh();msg(step==count()?'Модель готова! Збережи її на полиці.':'Правильно! Наступний крок відкрито.')}
+function choose(l){if(l!=L)save('last'+L,state());let st=load('last'+l,null);if(l==L){D.close();return}openState(st||{A:[],L:l,step:0,sel:-1});D.close()}
+function state(){return {A,sel,L,step}}
+function openState(s){A=structuredClone(s.A);sel=s.sel;L=s.L;step=s.step;future=[];historyA=[];camera(-.56,.52,1);refresh()}
+function lessons(){popup('15 уроків • 59 завдань','<p>Будуй у власному темпі. Кожен крок перевіряється на твоїй моделі. Відкрий будь-який урок, щоб почати або продовжити.</p><button onclick="choose(-1)">Вільна майстерня</button><div class=cards>'+course.map(([icon,name],i)=>'<button onclick="choose('+i+')"><b>'+icon+'</b>'+(i+1)+'. '+name+'<br><small>'+progressA()[i]+' з '+count(i)+' кроків</small><progress value='+progressA()[i]+' max='+count(i)+'></progress></button>').join('')+'</div>')}
+function teacher(){let p=progressA(),n=p.reduce((a,b)=>a+b,0);popup('Учителю • результати на цьому пристрої','<p>Виконано <b>'+n+' із 59</b>. Оцінка за курс — <b>'+(n?Math.max(1,Math.round(12*n/59))+'/12':'ще немає')+'</b>. За урок оцінка пропорційна кількості виконаних кроків, з округленням до цілого. Зараховано найкращий результат.</p><p>Запропонуйте учням обрати урок, побудувати деталі, перевірити кроки й завантажити файл моделі. Для перевірки відкрийте файл у майстерні. Результати з інших пристроїв автоматично не надходять.</p>'+course.map(([icon,name],i)=>'<div class=row><span class=grow>'+icon+' '+name+'</span>'+p[i]+'/'+count(i)+' <b>'+(p[i]?Math.round(p[i]*12/count(i))+'/12':'—')+'</b></div><progress value='+p[i]+' max='+count(i)+'></progress>').join('')+'<button class=full onclick="clearProgress()">Скинути результати на цьому пристрої</button>')}
+function clearProgress(){if(confirm('Очистити прогрес усіх уроків у цьому браузері? Збережені на полиці роботи залишаться.')){save('done',Array(15).fill(0));for(let i=0;i<15;i++)save('last'+i,null);step=0;refresh();teacher()}}
+function popup(h,b){$('heading').textContent=h;$('bodyText').innerHTML=b;if(!D.open)D.showModal()}
+function help(){popup('Як створити свою модель','<h3>1. Почни з фігури</h3><p>Натисни «Нова модель» для чистої сітки або «Уроки» для завдання. Додавай фігури кнопками. Натисни деталь на сітці або вибери її зі списку властивостей.</p><h3>2. Зміни деталь</h3><p>Перетягуй її по площині XZ. Y — висота нижньої грані над сіткою. Розміри в міліметрах. Поворот відбувається навколо вертикальної осі. «Поставити зверху» розмістить деталь над найвищою іншою фігурою.</p><h3>3. Виконай завдання</h3><p>Введи ширину, висоту, глибину й обери колір. Для точного розташування є кнопки під властивостями. Якщо вказано дві позиції, створи копію і розмісти її в другій. Перевірка враховує також попередні кроки.</p><h3>4. Збережи</h3><p>Полиця доступна у цьому браузері. Для перенесення завантаж файл моделі JSON. STL містить геометрію без кольорів. Перед друком перевір стики та опори у слайсері.</p>')}
+function taskUI(){let b=$('check'),el=$('task');$('guide').innerHTML=''
+$('title').textContent=L<0?'Вільна майстерня':(L+1)+'. '+course[L][1]
+if(L<0){el.innerHTML='<b>Привіт! Я Орбі.</b><small>Створи власну модель або обери один із 15 уроків.</small>';b.textContent='До уроків →';b.onclick=lessons;return}
+if(step>=count()){el.innerHTML='<b>Урок пройдено • 12/12</b><small>Збережи роботу або обери новий проєкт.</small>';b.textContent='Уроки →';b.onclick=lessons;return}
+let g=goals(),t=g[0];el.innerHTML='<b>Крок '+(step+1)+' із '+count()+' • '+names[t.t]+' × '+g.length+'</b><br>'+colors[C.indexOf(t.c)]+' • Ш × В × Г = '+[t.w,t.h,t.d].join(' × ')+' мм'+(t.t==11?' • введи ім’я':'')+'<small>'+g.map(q=>'XYZ ('+[q.x,q.y,q.z].join(', ')+'), '+q.r+'°').join(' / ')+' • Позицію можна задати кнопкою у властивостях.</small>';b.textContent='Перевірити';b.onclick=verify
+$('guide').innerHTML=g.map((q,i)=>'<button class="full main" onclick="place('+i+')">Позиція за зразком '+(g.length>1?i+1:'')+'</button>').join('')}
+function place(i){let t=goals()[i];if(A[sel]?.t!=t.t)return msg('Спершу вибери «'+names[t.t]+'»');edit(o=>Object.assign(o,{x:t.x,y:t.y,z:t.z,r:t.r}))}
+function checkpoint(){historyA.push(JSON.stringify(state()));if(historyA.length>55)historyA.shift();future=[]}
+function moveHistory(a,b){if(!a.length)return;b.push(JSON.stringify(state()));let s=JSON.parse(a.pop());A=s.A;sel=s.sel;step=s.step;refresh()}
+function undo(){moveHistory(historyA,future)}function redo(){moveHistory(future,historyA)}
+function edit(fn){if(!A[sel])return msg('Вибери деталь');checkpoint();fn(A[sel]);refresh()}
+function change(k,v){edit(o=>o[k]=v)}
+function centerObj(){edit(o=>{o.x=o.z=0})}
+function stack(){let a=A.filter((o,i)=>i!=sel).sort((a,b)=>b.y+b.h-a.y-a.h)[0];if(a)edit(o=>{o.x=a.x;o.z=a.z;o.y=Math.min(250,a.y+a.h)})}
+function add(t){if(A.length>=100)return msg('До 100 деталей на модель');checkpoint();A.push(O(t,[0,6,2,3,5,1,4,7,0,2,10,1][t],0,0,0,t==11?70:24,t==5?6:24,[6,7,10,11].includes(t)?6:24));sel=A.length-1;refresh()}
+function copyObj(){if(A[sel]&&A.length<100){checkpoint();A.push({...A[sel],x:Math.min(200,A[sel].x+12)});sel=A.length-1;refresh()}}
+function removeObj(){if(A[sel]){checkpoint();A.splice(sel,1);sel=A.length-1;refresh()}}
+function newWork(){if(A.length&&!confirm('Відкрити чисту сітку? Збережи потрібну модель на полиці перед очищенням.'))return;if(L>=0)save('last'+L,state());openState({A:[],sel:-1,L:-1,step:0})}
+function refresh(){$('restart').hidden=L<0;
+let o=A[sel];$('props').hidden=!o;$('back').disabled=!historyA.length;$('fwd').disabled=!future.length
+$('parts').innerHTML='<option value="-1">Вибери деталь</option>'+A.map((q,i)=>'<option value='+i+'>'+(i+1)+' • '+names[q.t]+'</option>').join('');$('parts').value=sel
+if(o){$('custom').value=o.c;[...$('colors').children].forEach((b,i)=>b.classList.toggle('on',o.c==C[i]));keys.forEach(k=>$('v'+k).value=o[k]);$('txt').hidden=o.t!=11;$('word').value=o.text}
+taskUI();draw();$('status').textContent=A.length+' / 100 деталей • '+(save('active',state())?'Автозбереження в браузері':'Завантаж файл для збереження')}
+function theme(){document.body.classList.toggle('dark');save('dark',document.body.classList.contains('dark'));draw()}
+function saveAs(){if(!A.length)return msg('Додай хоча б одну деталь');let name=prompt('Назва роботи',L<0?'Моя модель':course[L][1]);if(!name?.trim())return;let a=load('shelf',[]);a.unshift({name:name.slice(0,60),s:structuredClone(state())});msg(save('shelf',a)?'Збережено на полиці':'Завантаж файл моделі')}
+function shelf(){let a=load('shelf',[]);popup('Моя полиця',a.length?'<p>Моделі цього браузера. Натисни назву для відкриття.</p>':'<p>Тут з’являться твої роботи. Натисни «Зберегти» над сіткою.</p>');a.forEach(({name,s},i)=>{let div=document.createElement('div');div.className='row';div.style.margin='10px 0';let b=document.createElement('button');b.className='grow';b.textContent=name+' • деталей '+s.A.length;b.onclick=()=>{openState(s);D.close()};let del=document.createElement('button');del.textContent='Видалити';del.onclick=()=>{if(confirm('Видалити цю роботу з полиці?')){a.splice(i,1);save('shelf',a);shelf()}};div.append(b,del);$('bodyText').append(div)})}
+function dl(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='Suziria-3D.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(){dl(JSON.stringify(state()),'json')}
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(f.size>200000)throw 0;let s=JSON.parse(await f.text());if(!Array.isArray(s.A)||s.A.length>100||!s.A.every(o=>Number.isInteger(o.t)&&names[o.t]&&/^#[a-f0-9]{6}$/i.test(o.c)&&typeof o.text=='string'&&o.text.length<=12&&keys.every(k=>Number.isFinite(o[k])&&Math.abs(o[k])<=360)))throw 0
+let l=Number.isInteger(s.L)&&course[s.L]?s.L:-1,i=0;while(l>=0&&i<count(l)&&!validate(l,i,s.A))i++
+openState({A:s.A,L:l,step:i,sel:s.A.length-1});msg('Модель відкрито')}catch{msg('Вибери файл JSON із майстерні')}e.target.value=''}
+function stl(){if(!A.length)return msg('Додай фігури');let out=['solid suziria'];for(let o of A)for(let f of world(o)){let p=f.map(([x,y,z])=>[x,-z,y]),n=normal(...p);if(!n.some(Boolean))continue;out.push('facet normal '+n.join(' '),'outer loop',...p.map(v=>'vertex '+v.join(' ')),'endloop','endfacet')}dl(out.join('\n')+'\nendsolid suziria','stl')}
+let drag
+V.onpointerdown=e=>{let j=ids[Math.floor(e.offsetY)*V.width+Math.floor(e.offsetX)]-1;V.setPointerCapture(e.pointerId);if(j>=0)sel=j;drag={x:e.clientX,y:e.clientY,j,a:yaw,b:pitch,o:{...A[j]}};refresh()}
+V.onpointermove=e=>{if(!drag)return;let {x,y,j,a,b,o}=drag,dx=e.clientX-x,dy=e.clientY-y;if(j<0)return camera(a+dx*.009,b+dy*.008)
+if(!drag.m){checkpoint();drag.m=true}
+let u=dx/scale,v=dy/scale/Math.max(.22,Math.sin(b)),cl=x=>Math.min(200,Math.max(-200,Math.round(x)))
+A[j].x=cl(o.x+u*Math.cos(a)-v*Math.sin(a));A[j].z=cl(o.z+u*Math.sin(a)+v*Math.cos(a));draw()}
+V.onlostpointercapture=()=>{drag=null;refresh()};V.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY>0?.91:1.1)}
+names.forEach((name,i)=>{let b=document.createElement('button');b.className='tile';b.innerHTML='<canvas width=134 height=82></canvas>'+name;b.onclick=()=>add(i);$('tiles').append(b);render(b.firstChild,[O(i,[0,6,2,3,5,1,4,7,0,2,10,1][i],0,0,0,i==11?57:28,i==5?11:25,[6,7,10,11].includes(i)?7:28)],true)})
+C.forEach((c,i)=>{let b=document.createElement('button');b.title=colors[i];b.className='sw';b.style.background=c;b.onclick=()=>change('c',c);$('colors').append(b)})
+$('inputs').innerHTML='<div id=txt><label>Текст до 12 символів</label><input id=word maxlength=12 onchange="change(\'text\',this.value.trim()||\'МРІЯ\')"></div><label>Розміри, мм</label><div class=nums>'+keys.map((k,i)=>(i==3?'</div><label>Позиція, мм</label><div class=nums>':i==6?'</div>':'')+'<label>'+labels[i]+'<input type=number id=v'+k+' min='+(i<3?1:i==4?0:i==6?-360:-200)+' max='+(i==6?360:i==4?250:200)+'></label>').join('')
+keys.forEach(k=>{let b=$('v'+k);b.onchange=()=>change(k,Math.min(+b.max,Math.max(+b.min,Math.round(+b.value))))})
+if(load('dark',false))document.body.classList.add('dark')
+let demo=course[6].slice(2).flat().map(q=>({...q}));demo.push(O(2,10,0,0,0,21,10,21),O(5,2,0,0,53,29,4,29),O(5,6,0,0,12,29,5,29),O(6,4,-42,2,48,16,16,5),O(6,4,39,0,27,12,12,4),O(1,0,41,-8,60,18,18,18),O(5,7,41,-8,68,28,2,28))
+openState(load('active',{A:demo,sel:1,L:-1,step:0}));new ResizeObserver(draw).observe(V)
+</script></html>
